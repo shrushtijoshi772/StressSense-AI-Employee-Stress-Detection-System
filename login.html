@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StressSense AI - Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+    <script src="https://kit.fontawesome.com/6f4d2c3e8a.js" crossorigin="anonymous"></script>
+
+    <script type="module"
+        src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs">
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Side -->
+    <div class="left-panel">
+
+        <div class="animation">
+            <dotlottie-player
+                src="https://lottie.host/0f3a5d73-78af-40db-bb35-5f483d8fc8d1/jzQqv7S7hf.lottie"
+                background="transparent"
+                speed="1"
+                style="width:350px;height:350px;"
+                loop
+                autoplay>
+            </dotlottie-player>
+        </div>
+
+        <div class="brand">
+            <h1>StressSense AI</h1>
+            <p>AI Powered Employee Wellness Platform</p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Stress Prediction</span>
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Real-Time Analytics</span>
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-users"></i>
+                <span>Employee Wellness Monitoring</span>
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Smart PDF Reports</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-panel">
+
+        <div class="login-card">
+
+            <h2>Welcome Back 👋</h2>
+            <p>Login to continue</p>
+
+            <form onsubmit="login(event)">
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        required>
+                </div>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="bottom-text">
+                Don't have an account?
+                <a href="#">Register</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(event){
+
+    event.preventDefault();
+
+    const email = document.querySelector('input[type="email"]').value;
+    const password = document.querySelector('input[type="password"]').value;
+
+    if(email === "admin@gmail.com" && password === "admin123"){
+
+        alert("Login Successful!");
+
+        window.location.href = "/dashboard";
+
+    }
+    else{
+
+        alert("Invalid Email or Password!");
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
